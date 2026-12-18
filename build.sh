@@ -20,7 +20,7 @@ plutil -replace CFBundleIconFile -string AppIcon "$app/Contents/Info.plist"
 plutil -replace CFBundleIconName -string AppIcon "$app/Contents/Info.plist"
 for arch in arm64 x86_64; do
     xcrun swiftc -module-cache-path build/ModuleCache -target "$arch-apple-macosx13.0" \
-        -O Sources/FinderCmdX.swift -o "$icon_build/FinderCmdX-$arch"
+        -O Sources/*.swift -o "$icon_build/FinderCmdX-$arch"
 done
 xcrun lipo -create "$icon_build/FinderCmdX-arm64" "$icon_build/FinderCmdX-x86_64" \
     -output "$app/Contents/MacOS/FinderCmdX"

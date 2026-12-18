@@ -1,4 +1,4 @@
-# FinderCmdX 1.3.1
+# FinderCmdX 1.4.0
 
 FinderCmdX adds cut and paste for files and folders in Finder.
 
@@ -22,6 +22,10 @@ The interface follows your macOS language preferences. English, Italian, German,
 - In the scissors menu, choose **Shortcuts** and select **Cmd**, **Ctrl**, or **Both**. This controls which shortcut can cut and move files. **Cmd** is the default for new installations. An existing enabled Ctrl option migrates to **Both**. FinderCmdX remembers your choice.
 
 FinderCmdX works while it is running. To quit, choose **Quit FinderCmdX** from the scissors menu.
+
+## Updates
+
+Choose **Check for Updates…** from the scissors menu. If a newer stable GitHub release is available, choose **Download and Install**. FinderCmdX checks the archive against the SHA-256 digest published by GitHub and validates the app bundle before replacing the current copy and relaunching. Install FinderCmdX in a folder your account can modify, such as Applications on a Mac you administer.
 
 ## After an update
 

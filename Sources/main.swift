@@ -3,6 +3,7 @@ import ApplicationServices
 import OSLog
 
 final class FinderCut: NSObject, NSApplicationDelegate {
+    private lazy var updater = Updater()
     private let clipboard = NSPasteboard.general
     private enum ShortcutMode: String, CaseIterable {
         case cmd = "Cmd"
@@ -55,6 +56,9 @@ final class FinderCut: NSObject, NSApplicationDelegate {
         let permissions = NSMenuItem(title: NSLocalizedString("menu.accessibility", comment: ""), action: #selector(openSettings), keyEquivalent: "")
         permissions.target = self
         menu.addItem(permissions)
+        let updates = NSMenuItem(title: NSLocalizedString("menu.updates", comment: ""), action: #selector(Updater.check(_:)), keyEquivalent: "")
+        updates.target = updater
+        menu.addItem(updates)
         menu.addItem(.separator())
         menu.addItem(withTitle: NSLocalizedString("menu.quit", comment: ""), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         item.menu = menu

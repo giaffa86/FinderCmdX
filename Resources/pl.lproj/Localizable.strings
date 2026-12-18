@@ -15,3 +15,11 @@
 "status.ready" = "Pliki gotowe do przeniesienia";
 "status.noFiles" = "Finder nie skopiował żadnych plików";
 "status.noClipboard" = "Finder nie zaktualizował schowka";
+"menu.updates" = "Sprawdź aktualizacje…";
+"update.error" = "Aktualizacja nie powiodła się";
+"update.errorDetail" = "FinderCmdX nie mógł zweryfikować ani zainstalować aktualizacji. Możesz pobrać wersję z GitHuba.";
+"update.current" = "FinderCmdX jest aktualny.";
+"update.available" = "FinderCmdX %@ jest dostępny";
+"update.confirm" = "Pobrać aktualizację z GitHuba i uruchomić FinderCmdX ponownie, aby ją zainstalować?";
+"update.install" = "Pobierz i zainstaluj";
+"update.cancel" = "Anuluj";

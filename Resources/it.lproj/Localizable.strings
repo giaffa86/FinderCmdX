@@ -15,3 +15,11 @@
 "status.ready" = "File pronti per lo spostamento";
 "status.noFiles" = "Il Finder non ha copiato file";
 "status.noClipboard" = "Il Finder non ha aggiornato gli appunti";
+"menu.updates" = "Controlla aggiornamenti…";
+"update.error" = "Aggiornamento non riuscito";
+"update.errorDetail" = "FinderCmdX non ha potuto verificare o installare l’aggiornamento. Puoi scaricare la versione da GitHub.";
+"update.current" = "FinderCmdX è aggiornato.";
+"update.available" = "FinderCmdX %@ è disponibile";
+"update.confirm" = "Vuoi scaricare l’aggiornamento da GitHub e riavviare FinderCmdX per installarlo?";
+"update.install" = "Scarica e installa";
+"update.cancel" = "Annulla";

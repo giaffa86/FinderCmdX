@@ -15,3 +15,11 @@
 "status.ready" = "Dateien zum Verschieben bereit";
 "status.noFiles" = "Finder hat keine Dateien kopiert";
 "status.noClipboard" = "Finder hat die Zwischenablage nicht aktualisiert";
+"menu.updates" = "Nach Updates suchen…";
+"update.error" = "Update fehlgeschlagen";
+"update.errorDetail" = "FinderCmdX konnte das Update nicht prüfen oder installieren. Du kannst die Version von GitHub herunterladen.";
+"update.current" = "FinderCmdX ist auf dem neuesten Stand.";
+"update.available" = "FinderCmdX %@ ist verfügbar";
+"update.confirm" = "Das Update von GitHub laden und FinderCmdX zur Installation neu starten?";
+"update.install" = "Laden und installieren";
+"update.cancel" = "Abbrechen";

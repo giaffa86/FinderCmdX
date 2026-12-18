@@ -15,3 +15,11 @@
 "status.ready" = "Ficheiros prontos a mover";
 "status.noFiles" = "O Finder não copiou nenhum ficheiro";
 "status.noClipboard" = "O Finder não atualizou a área de transferência";
+"menu.updates" = "Procurar atualizações…";
+"update.error" = "Falha na atualização";
+"update.errorDetail" = "O FinderCmdX não conseguiu verificar ou instalar a atualização. Pode descarregar a versão do GitHub.";
+"update.current" = "O FinderCmdX está atualizado.";
+"update.available" = "O FinderCmdX %@ está disponível";
+"update.confirm" = "Descarregar a atualização do GitHub e reiniciar o FinderCmdX para a instalar?";
+"update.install" = "Descarregar e instalar";
+"update.cancel" = "Cancelar";

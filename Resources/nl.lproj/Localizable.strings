@@ -15,3 +15,11 @@
 "status.ready" = "Bestanden klaar om te verplaatsen";
 "status.noFiles" = "Finder heeft geen bestanden gekopieerd";
 "status.noClipboard" = "Finder heeft het klembord niet bijgewerkt";
+"menu.updates" = "Zoek naar updates…";
+"update.error" = "Update mislukt";
+"update.errorDetail" = "FinderCmdX kon de update niet verifiëren of installeren. Je kunt de versie downloaden van GitHub.";
+"update.current" = "FinderCmdX is bijgewerkt.";
+"update.available" = "FinderCmdX %@ is beschikbaar";
+"update.confirm" = "De update downloaden van GitHub en FinderCmdX opnieuw starten om deze te installeren?";
+"update.install" = "Download en installeer";
+"update.cancel" = "Annuleer";

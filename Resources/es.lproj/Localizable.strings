@@ -15,3 +15,11 @@
 "status.ready" = "Archivos listos para mover";
 "status.noFiles" = "Finder no ha copiado ningún archivo";
 "status.noClipboard" = "Finder no ha actualizado el portapapeles";
+"menu.updates" = "Buscar actualizaciones…";
+"update.error" = "No se pudo actualizar";
+"update.errorDetail" = "FinderCmdX no pudo verificar o instalar la actualización. Puedes descargar la versión desde GitHub.";
+"update.current" = "FinderCmdX está actualizado.";
+"update.available" = "FinderCmdX %@ está disponible";
+"update.confirm" = "¿Descargar la actualización desde GitHub y reiniciar FinderCmdX para instalarla?";
+"update.install" = "Descargar e instalar";
+"update.cancel" = "Cancelar";

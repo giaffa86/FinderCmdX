@@ -15,3 +15,11 @@
 "status.ready" = "Files ready to move";
 "status.noFiles" = "Finder did not copy any files";
 "status.noClipboard" = "Finder did not update the clipboard";
+"menu.updates" = "Check for Updates…";
+"update.error" = "Update failed";
+"update.errorDetail" = "FinderCmdX could not verify or install the update. You can download the release from GitHub.";
+"update.current" = "FinderCmdX is up to date.";
+"update.available" = "FinderCmdX %@ is available";
+"update.confirm" = "Download the update from GitHub and restart FinderCmdX to install it?";
+"update.install" = "Download and Install";
+"update.cancel" = "Cancel";
