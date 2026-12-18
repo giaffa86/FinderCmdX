@@ -1,0 +1,66 @@
+{
+  "fill": {
+    "automatic-gradient": "srgb:0.06,0.17,0.32,1.0"
+  },
+  "groups": [
+    {
+      "name": "Folder Back",
+      "layers": [
+        {
+          "name": "Folder Back",
+          "image-name": "01-folder-back.svg",
+          "glass": true,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "specular": true
+    },
+    {
+      "name": "Folder Front",
+      "layers": [
+        {
+          "name": "Folder Front",
+          "image-name": "02-folder-front.svg",
+          "glass": true,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "specular": true
+    },
+    {
+      "name": "Scissors X",
+      "layers": [
+        {
+          "name": "Scissors X",
+          "image-name": "03-scissors-x.svg",
+          "glass": true,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          }
+        }
+      ],
+      "specular": true
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}

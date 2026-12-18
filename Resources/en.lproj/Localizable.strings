@@ -1,0 +1,17 @@
+"menu.shortcuts" = "Shortcuts";
+"mode.cmd" = "Cmd";
+"mode.ctrl" = "Ctrl";
+"mode.both" = "Both";
+"menu.accessibility" = "Open Accessibility Settings";
+"menu.quit" = "Quit FinderCmdX";
+"icon.ready" = "FinderCmdX · files ready to move";
+"status.active" = "Active in Finder";
+"status.permission" = "Waiting for Accessibility permission";
+"status.unavailable" = "Keyboard interception unavailable";
+"status.text" = "%@X received in a text field";
+"status.waiting" = "%@X received · waiting for Finder";
+"status.move" = "%@V received · move requested in Finder";
+"status.noCopy" = "Copy is unavailable for the Finder selection";
+"status.ready" = "Files ready to move";
+"status.noFiles" = "Finder did not copy any files";
+"status.noClipboard" = "Finder did not update the clipboard";

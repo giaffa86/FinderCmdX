@@ -1,0 +1,17 @@
+"menu.shortcuts" = "Toetscombinaties";
+"mode.cmd" = "Cmd";
+"mode.ctrl" = "Ctrl";
+"mode.both" = "Beide";
+"menu.accessibility" = "Open toegankelijkheidsinstellingen";
+"menu.quit" = "Stop FinderCmdX";
+"icon.ready" = "FinderCmdX · bestanden klaar om te verplaatsen";
+"status.active" = "Actief in Finder";
+"status.permission" = "Wacht op toestemming voor toegankelijkheid";
+"status.unavailable" = "Toetsaanslagen onderscheppen is niet beschikbaar";
+"status.text" = "%@X gedetecteerd in een tekstveld";
+"status.waiting" = "%@X gedetecteerd · wacht op Finder";
+"status.move" = "%@V gedetecteerd · verplaatsing aangevraagd in Finder";
+"status.noCopy" = "De selectie in Finder kan niet worden gekopieerd";
+"status.ready" = "Bestanden klaar om te verplaatsen";
+"status.noFiles" = "Finder heeft geen bestanden gekopieerd";
+"status.noClipboard" = "Finder heeft het klembord niet bijgewerkt";

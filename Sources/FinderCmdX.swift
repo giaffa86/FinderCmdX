@@ -4,6 +4,22 @@ import OSLog
 
 final class FinderCut: NSObject, NSApplicationDelegate {
     private let clipboard = NSPasteboard.general
+    private enum ShortcutMode: String, CaseIterable {
+        case cmd = "Cmd"
+        case ctrl = "Ctrl"
+        case both = "Both"
+
+        var title: String {
+            switch self {
+            case .cmd: return NSLocalizedString("mode.cmd", comment: "Command shortcut mode")
+            case .ctrl: return NSLocalizedString("mode.ctrl", comment: "Control shortcut mode")
+            case .both: return NSLocalizedString("mode.both", comment: "Both shortcut modes")
+            }
+        }
+    }
+
+    private let shortcutModePreference = "ShortcutMode"
+    private var shortcutMode: ShortcutMode = .cmd
     private let finderID = "com.apple.finder"
     private var statusItem: NSStatusItem?
     private let status = NSMenuItem(title: "", action: nil, keyEquivalent: "")
@@ -22,11 +38,25 @@ final class FinderCut: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
         status.isEnabled = false
         menu.addItem(status)
-        let permissions = NSMenuItem(title: "Apri impostazioni Accessibilità", action: #selector(openSettings), keyEquivalent: "")
+        let defaults = UserDefaults.standard
+        let legacyMode: ShortcutMode = defaults.bool(forKey: "EnableControlShortcuts") ? .both : .cmd
+        shortcutMode = defaults.string(forKey: shortcutModePreference).flatMap(ShortcutMode.init(rawValue:)) ?? legacyMode
+        let modeMenu = NSMenu()
+        for mode in ShortcutMode.allCases {
+            let item = NSMenuItem(title: mode.title, action: #selector(selectShortcutMode(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = mode.rawValue
+            item.state = mode == shortcutMode ? .on : .off
+            modeMenu.addItem(item)
+        }
+        let shortcuts = NSMenuItem(title: NSLocalizedString("menu.shortcuts", comment: ""), action: nil, keyEquivalent: "")
+        shortcuts.submenu = modeMenu
+        menu.addItem(shortcuts)
+        let permissions = NSMenuItem(title: NSLocalizedString("menu.accessibility", comment: ""), action: #selector(openSettings), keyEquivalent: "")
         permissions.target = self
         menu.addItem(permissions)
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Esci da FinderCmdX", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: NSLocalizedString("menu.quit", comment: ""), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         item.menu = menu
         statusItem = item
         updateIcon()
@@ -44,12 +74,22 @@ final class FinderCut: NSObject, NSApplicationDelegate {
 
     private func updateIcon() {
         let ready = cutChangeCount != nil
-        let label = ready ? "FinderCmdX · file pronti per lo spostamento" : "FinderCmdX"
+        let label = ready ? NSLocalizedString("icon.ready", comment: "") : "FinderCmdX"
         let button = statusItem?.button
         button?.image = NSImage(systemSymbolName: ready ? "scissors.circle.fill" : "scissors",
                                 accessibilityDescription: label)
         button?.contentTintColor = ready ? .systemOrange : nil
         button?.toolTip = label
+    }
+
+    @objc private func selectShortcutMode(_ item: NSMenuItem) {
+        guard let value = item.representedObject as? String,
+              let mode = ShortcutMode(rawValue: value), mode != shortcutMode else { return }
+        shortcutMode = mode
+        UserDefaults.standard.set(mode.rawValue, forKey: shortcutModePreference)
+        clearCut()
+        if tap != nil { status.title = NSLocalizedString("status.active", comment: "") }
+        item.menu?.items.forEach { $0.state = $0 === item ? .on : .off }
     }
 
     @objc private func openSettings() {
@@ -59,7 +99,7 @@ final class FinderCut: NSObject, NSApplicationDelegate {
 
     private func connect() {
         guard AXIsProcessTrusted() else {
-            status.title = "In attesa del permesso di Accessibilità"
+            status.title = NSLocalizedString("status.permission", comment: "")
             return
         }
         guard tap == nil else { return }
@@ -77,13 +117,13 @@ final class FinderCut: NSObject, NSApplicationDelegate {
             callback: callback,
             userInfo: Unmanaged.passUnretained(self).toOpaque()
         ), let source = CFMachPortCreateRunLoopSource(nil, port, 0) else {
-            status.title = "Intercettazione dei tasti non disponibile"
+            status.title = NSLocalizedString("status.unavailable", comment: "")
             return
         }
         tap = port
         CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes)
         CGEvent.tapEnable(tap: port, enable: true)
-        status.title = "Attivo nel Finder"
+        status.title = NSLocalizedString("status.active", comment: "")
         logger.notice("Intercettazione attiva")
     }
 
@@ -96,29 +136,36 @@ final class FinderCut: NSObject, NSApplicationDelegate {
         }
 
         let modifiers: CGEventFlags = [.maskCommand, .maskAlternate, .maskControl, .maskShift]
-        guard type == .keyDown, event.flags.intersection(modifiers) == .maskCommand else { return original }
+        guard type == .keyDown else { return original }
+        let pressedModifiers = event.flags.intersection(modifiers)
+        let usesControl = pressedModifiers == .maskControl
+        let usesCommand = pressedModifiers == .maskCommand
+        guard usesCommand || usesControl else { return original }
 
         let key = event.getIntegerValueField(.keyboardEventKeycode)
         let cutKey: Int64 = 7
         let copyKey: Int64 = 8
         let pasteKey: Int64 = 9
         let isRepeat = event.getIntegerValueField(.keyboardEventAutorepeat) != 0
-        if key == copyKey || (key == cutKey && !isRepeat) {
+        if usesCommand && (key == copyKey || (key == cutKey && !isRepeat)) {
             clearCut()
         }
-        guard key == cutKey || key == pasteKey,
+        guard usesControl ? shortcutMode != .cmd : shortcutMode != .ctrl,
+              key == cutKey || key == pasteKey,
               let finder = NSWorkspace.shared.frontmostApplication,
               finder.bundleIdentifier == finderID else { return original }
 
+        let shortcutPrefix = usesControl ? ShortcutMode.ctrl.title + "+" : "⌘"
         if textHasFocus {
-            if key == cutKey { status.title = "⌘X ricevuto in un campo di testo" }
+            if key == cutKey { status.title = String(format: NSLocalizedString("status.text", comment: ""), shortcutPrefix) }
             return original
         }
 
         if key == cutKey {
             guard !isRepeat else { return nil }
-            status.title = "⌘X ricevuto · attendo il Finder"
-            logger.notice("⌘X ricevuto nel Finder")
+            clearCut()
+            status.title = String(format: NSLocalizedString("status.waiting", comment: ""), shortcutPrefix)
+            logger.notice("\(shortcutPrefix)X ricevuto nel Finder")
             let token = UUID()
             pendingCopy = token
             DispatchQueue.main.async { [weak self] in
@@ -129,8 +176,11 @@ final class FinderCut: NSObject, NSApplicationDelegate {
         if let cutChangeCount, clipboard.changeCount == cutChangeCount,
            let move = shortcut(CGKeyCode(pasteKey), flags: [.maskCommand, .maskAlternate]) {
             clearCut()
-            status.title = "⌘V ricevuto · spostamento inviato al Finder"
+            status.title = String(format: NSLocalizedString("status.move", comment: ""), shortcutPrefix)
             return Unmanaged.passRetained(move)
+        }
+        if usesControl, let paste = shortcut(CGKeyCode(pasteKey), flags: .maskCommand) {
+            return Unmanaged.passRetained(paste)
         }
         return original
     }
@@ -146,7 +196,7 @@ final class FinderCut: NSObject, NSApplicationDelegate {
             guard attribute(kAXEnabledAttribute, of: copy) as? Bool == true,
                   AXUIElementPerformAction(copy, kAXPressAction as CFString) == .success else {
                 clearCut()
-                status.title = "Copia non disponibile per la selezione del Finder"
+                status.title = NSLocalizedString("status.noCopy", comment: "")
                 return
             }
         } else {
@@ -209,16 +259,16 @@ final class FinderCut: NSObject, NSApplicationDelegate {
                 if self.clipboard.canReadObject(forClasses: [NSURL.self], options: options),
                    self.clipboard.changeCount == currentCount {
                     self.cutChangeCount = currentCount
-                    self.status.title = "File pronti per lo spostamento"
+                    self.status.title = NSLocalizedString("status.ready", comment: "")
                     self.logger.notice("File pronti per lo spostamento")
                 } else {
-                    self.status.title = "Il Finder non ha copiato file"
+                    self.status.title = NSLocalizedString("status.noFiles", comment: "")
                 }
             } else if attempts > 1 {
                 self.captureCopy(after: previousCount, token: token, attempts: attempts - 1)
             } else {
                 self.pendingCopy = nil
-                self.status.title = "Il Finder non ha aggiornato gli appunti"
+                self.status.title = NSLocalizedString("status.noClipboard", comment: "")
                 self.logger.notice("Appunti invariati dopo ⌘X")
             }
         }
@@ -227,7 +277,7 @@ final class FinderCut: NSObject, NSApplicationDelegate {
     private func refreshFocus() {
         if let cutChangeCount, clipboard.changeCount != cutChangeCount {
             clearCut()
-            status.title = "Attivo nel Finder"
+            status.title = NSLocalizedString("status.active", comment: "")
         }
         guard tap != nil, let finder = NSWorkspace.shared.frontmostApplication,
               finder.bundleIdentifier == finderID,

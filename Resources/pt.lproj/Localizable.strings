@@ -1,0 +1,17 @@
+"menu.shortcuts" = "Atalhos de teclado";
+"mode.cmd" = "Cmd";
+"mode.ctrl" = "Ctrl";
+"mode.both" = "Ambos";
+"menu.accessibility" = "Abrir definições de acessibilidade";
+"menu.quit" = "Sair do FinderCmdX";
+"icon.ready" = "FinderCmdX · ficheiros prontos a mover";
+"status.active" = "Ativo no Finder";
+"status.permission" = "A aguardar a permissão de acessibilidade";
+"status.unavailable" = "A interceção de teclas não está disponível";
+"status.text" = "%@X detetado num campo de texto";
+"status.waiting" = "%@X detetado · a aguardar o Finder";
+"status.move" = "%@V detetado · pedido de mudança de localização enviado ao Finder";
+"status.noCopy" = "Não é possível copiar a seleção do Finder";
+"status.ready" = "Ficheiros prontos a mover";
+"status.noFiles" = "O Finder não copiou nenhum ficheiro";
+"status.noClipboard" = "O Finder não atualizou a área de transferência";

@@ -1,33 +1,32 @@
-# FinderCmdX 1.0.1
+# FinderCmdX 1.3.0
 
-FinderCmdX aggiunge il taglia e incolla di file e cartelle al Finder del Mac.
+FinderCmdX adds cut and paste for files and folders in Finder.
 
-## Requisiti
+## Requirements
 
-Questa build richiede un Mac con chip Apple (arm64) e macOS 27.2 o successivo. È firmata localmente con una firma ad hoc e non è notarizzata da Apple. Un Mac che riceve lo ZIP via browser, chat o email potrebbe bloccarne l'apertura. La distribuzione su altri Mac non è stata verificata.
+This build requires an Apple silicon Mac running macOS 27.2 or later. The app is ad hoc signed and has not been notarized by Apple. macOS may block a copy downloaded from the web or received by email or chat.
 
-## Novità
+## Getting started
 
-L’icona dell’app è una cartella azzurra con una X bianca a forma di forbici.
+1. Extract the ZIP and open FinderCmdX.app. Look for the scissors in the menu bar.
+2. When macOS requests Accessibility permission, open System Settings and enable FinderCmdX. You can also choose **Open Accessibility Settings** from the scissors menu.
+3. Check that the menu shows **Active in Finder**.
 
-## Primo avvio
+The interface follows your macOS language preferences. English, Italian, German, Polish, Spanish, French, Portuguese, and Dutch are available. English is the fallback.
 
-1. Estrai lo ZIP e apri `FinderCmdX.app`. Cerca le forbici nella barra dei menu.
-2. Quando macOS chiede il permesso di Accessibilità, apri le Impostazioni di Sistema e attiva **FinderCmdX**. Se serve, usa **Apri impostazioni Accessibilità** dal menu delle forbici. Su alcune versioni di macOS l'elenco si trova in **Privacy e sicurezza → Controllo del dispositivo e accesso ai dati**.
-3. Controlla che il menu delle forbici mostri **Attivo nel Finder**.
+## Shortcuts
 
-## Uso
+- Select a file or folder in Finder and press **⌘X**. The scissors turn orange when the selection is ready to move.
+- Open the destination folder and press **⌘V** to move the selection. Finder handles filename conflicts.
+- Use **⌘C → ⌘V** to copy as usual. A new copy cancels a pending move.
+- In the scissors menu, choose **Shortcuts** and select **Cmd**, **Ctrl**, or **Both**. This controls which shortcut can cut and move files. **Cmd** is the default for new installations. An existing enabled Ctrl option migrates to **Both**. FinderCmdX remembers your choice.
 
-- Seleziona un file o una cartella nel Finder e premi **⌘X**. Le forbici diventano arancioni e cerchiate quando i file sono pronti per lo spostamento.
-- Apri la cartella di destinazione e premi **⌘V**. Il Finder esegue lo spostamento e gestisce gli eventuali conflitti di nome.
-- Usa **⌘C → ⌘V** per copiare normalmente. Una nuova copia annulla lo spostamento in attesa.
+FinderCmdX works while it is running. To quit, choose **Quit FinderCmdX** from the scissors menu.
 
-FinderCmdX funziona mentre è aperto. Per chiuderlo, scegli **Esci da FinderCmdX** dal menu delle forbici.
+## After an update
 
-## Dopo un aggiornamento
+The signature changes when the app is rebuilt. If the new version is still waiting for Accessibility permission, remove the old FinderCmdX entry from Accessibility settings and add and enable the updated app.
 
-La firma locale cambia quando l'app viene ricompilata. Se la nuova versione resta in attesa del permesso, rimuovi la vecchia voce **FinderCmdX** dall'elenco di Accessibilità, aggiungi l'app aggiornata e riattivala.
+## Build from source
 
-## Compilazione dai sorgenti
-
-Su un Mac Apple Silicon con i Command Line Tools di Xcode e SDK macOS 27.2 o successivo, esegui `./build.sh`. L’app firmata localmente viene creata in `build/FinderCmdX.app`.
+On an Apple silicon Mac with full Xcode and the macOS 27.2 SDK or later, run `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer ./build.sh`. The build compiles the three-layer Liquid Glass icon with `actool`. The locally signed app is created at `build/FinderCmdX.app`.

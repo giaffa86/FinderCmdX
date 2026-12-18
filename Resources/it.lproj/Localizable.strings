@@ -1,0 +1,17 @@
+"menu.shortcuts" = "Scorciatoie";
+"mode.cmd" = "Cmd";
+"mode.ctrl" = "Ctrl";
+"mode.both" = "Entrambi";
+"menu.accessibility" = "Apri impostazioni Accessibilità";
+"menu.quit" = "Esci da FinderCmdX";
+"icon.ready" = "FinderCmdX · file pronti per lo spostamento";
+"status.active" = "Attivo nel Finder";
+"status.permission" = "In attesa del permesso di Accessibilità";
+"status.unavailable" = "Intercettazione dei tasti non disponibile";
+"status.text" = "%@X ricevuto in un campo di testo";
+"status.waiting" = "%@X ricevuto · attendo il Finder";
+"status.move" = "%@V ricevuto · spostamento inviato al Finder";
+"status.noCopy" = "Copia non disponibile per la selezione del Finder";
+"status.ready" = "File pronti per lo spostamento";
+"status.noFiles" = "Il Finder non ha copiato file";
+"status.noClipboard" = "Il Finder non ha aggiornato gli appunti";

@@ -1,0 +1,17 @@
+"menu.shortcuts" = "Raccourcis clavier";
+"mode.cmd" = "Cmd";
+"mode.ctrl" = "Ctrl";
+"mode.both" = "Les deux";
+"menu.accessibility" = "Ouvrir les réglages d’accessibilité";
+"menu.quit" = "Quitter FinderCmdX";
+"icon.ready" = "FinderCmdX · fichiers prêts à être déplacés";
+"status.active" = "Actif dans le Finder";
+"status.permission" = "En attente de l’autorisation d’accessibilité";
+"status.unavailable" = "L’interception des touches est indisponible";
+"status.text" = "%@X détecté dans un champ de texte";
+"status.waiting" = "%@X détecté · en attente du Finder";
+"status.move" = "%@V détecté · déplacement demandé au Finder";
+"status.noCopy" = "Impossible de copier la sélection du Finder";
+"status.ready" = "Fichiers prêts à être déplacés";
+"status.noFiles" = "Le Finder n’a copié aucun fichier";
+"status.noClipboard" = "Le Finder n’a pas mis à jour le presse-papiers";

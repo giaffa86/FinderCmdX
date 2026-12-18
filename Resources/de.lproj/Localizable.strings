@@ -1,0 +1,17 @@
+"menu.shortcuts" = "Tastenkürzel";
+"mode.cmd" = "Cmd";
+"mode.ctrl" = "Strg";
+"mode.both" = "Beide";
+"menu.accessibility" = "Bedienungshilfen öffnen";
+"menu.quit" = "FinderCmdX beenden";
+"icon.ready" = "FinderCmdX · Dateien zum Verschieben bereit";
+"status.active" = "Im Finder aktiv";
+"status.permission" = "Warte auf Berechtigung für Bedienungshilfen";
+"status.unavailable" = "Tastaturereignisse können nicht abgefangen werden";
+"status.text" = "%@X in einem Textfeld erkannt";
+"status.waiting" = "%@X erkannt · warte auf Finder";
+"status.move" = "%@V erkannt · Verschieben im Finder angefordert";
+"status.noCopy" = "Die Finder-Auswahl kann nicht kopiert werden";
+"status.ready" = "Dateien zum Verschieben bereit";
+"status.noFiles" = "Finder hat keine Dateien kopiert";
+"status.noClipboard" = "Finder hat die Zwischenablage nicht aktualisiert";

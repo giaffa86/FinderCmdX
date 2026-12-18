@@ -1,0 +1,17 @@
+"menu.shortcuts" = "Skróty klawiszowe";
+"mode.cmd" = "Cmd";
+"mode.ctrl" = "Ctrl";
+"mode.both" = "Oba";
+"menu.accessibility" = "Otwórz ustawienia dostępności";
+"menu.quit" = "Zakończ FinderCmdX";
+"icon.ready" = "FinderCmdX · pliki gotowe do przeniesienia";
+"status.active" = "Aktywny w Finderze";
+"status.permission" = "Oczekiwanie na uprawnienia dostępności";
+"status.unavailable" = "Przechwytywanie klawiszy jest niedostępne";
+"status.text" = "Wykryto %@X w polu tekstowym";
+"status.waiting" = "Wykryto %@X · oczekiwanie na Finder";
+"status.move" = "Wykryto %@V · zlecono przeniesienie w Finderze";
+"status.noCopy" = "Nie można skopiować zaznaczenia w Finderze";
+"status.ready" = "Pliki gotowe do przeniesienia";
+"status.noFiles" = "Finder nie skopiował żadnych plików";
+"status.noClipboard" = "Finder nie zaktualizował schowka";
