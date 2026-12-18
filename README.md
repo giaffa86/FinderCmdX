@@ -1,10 +1,10 @@
-# FinderCmdX 1.3.0
+# FinderCmdX 1.3.1
 
 FinderCmdX adds cut and paste for files and folders in Finder.
 
 ## Requirements
 
-This build requires an Apple silicon Mac running macOS 27.2 or later. The app is ad hoc signed and has not been notarized by Apple. macOS may block a copy downloaded from the web or received by email or chat.
+This build requires an Apple silicon or Intel Mac running macOS 13 Ventura or later. The app is ad hoc signed and has not been notarized by Apple. macOS may block a copy downloaded from the web or received by email or chat.
 
 ## Getting started
 
@@ -29,4 +29,4 @@ The signature changes when the app is rebuilt. If the new version is still waiti
 
 ## Build from source
 
-On an Apple silicon Mac with full Xcode and the macOS 27.2 SDK or later, run `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer ./build.sh`. The build compiles the three-layer Liquid Glass icon with `actool`. The locally signed app is created at `build/FinderCmdX.app`.
+With full Xcode 27.3 or later, run `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer ./build.sh`. The build produces a universal binary and compiles the three-layer Liquid Glass icon with `actool`. Earlier macOS versions use the bundled classic icon. The locally signed app is created at `build/FinderCmdX.app`.
