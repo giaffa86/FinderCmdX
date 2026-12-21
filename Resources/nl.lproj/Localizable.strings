@@ -23,3 +23,8 @@
 "update.confirm" = "De update downloaden van GitHub en FinderCmdX opnieuw starten om deze te installeren?";
 "update.install" = "Download en installeer";
 "update.cancel" = "Annuleer";
+
+"login.toggle" = "Open bij inloggen";
+"login.approval" = "Sta het starten toe bij Inloggen.";
+"login.failure" = "Openen bij inloggen kon niet worden gewijzigd.";
+"login.settings" = "Open inlogonderdelen";

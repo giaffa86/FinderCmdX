@@ -23,3 +23,8 @@
 "update.confirm" = "¿Descargar la actualización desde GitHub y reiniciar FinderCmdX para instalarla?";
 "update.install" = "Descargar e instalar";
 "update.cancel" = "Cancelar";
+
+"login.toggle" = "Abrir al iniciar sesión";
+"login.approval" = "Permite el inicio en Ítems de inicio.";
+"login.failure" = "No se pudo cambiar el inicio de sesión.";
+"login.settings" = "Abrir Ítems de inicio";

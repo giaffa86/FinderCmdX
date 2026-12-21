@@ -23,3 +23,8 @@
 "update.confirm" = "Télécharger la mise à jour depuis GitHub et redémarrer FinderCmdX pour l’installer ?";
 "update.install" = "Télécharger et installer";
 "update.cancel" = "Annuler";
+
+"login.toggle" = "Ouvrir à la connexion";
+"login.approval" = "Autorisez le lancement dans Ouverture.";
+"login.failure" = "Impossible de modifier l’ouverture à la connexion.";
+"login.settings" = "Ouvrir les réglages Ouverture";

@@ -23,3 +23,8 @@
 "update.confirm" = "Download the update from GitHub and restart FinderCmdX to install it?";
 "update.install" = "Download and Install";
 "update.cancel" = "Cancel";
+
+"login.toggle" = "Launch at Login";
+"login.approval" = "Allow startup in Login Items.";
+"login.failure" = "Could not change launch at login.";
+"login.settings" = "Open Login Items";

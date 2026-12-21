@@ -23,3 +23,8 @@
 "update.confirm" = "Vuoi scaricare l’aggiornamento da GitHub e riavviare FinderCmdX per installarlo?";
 "update.install" = "Scarica e installa";
 "update.cancel" = "Annulla";
+
+"login.toggle" = "Avvia al login";
+"login.approval" = "Consenti l’avvio in Elementi login.";
+"login.failure" = "Impossibile modificare l’avvio al login.";
+"login.settings" = "Apri Elementi login";

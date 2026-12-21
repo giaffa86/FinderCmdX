@@ -1,8 +1,9 @@
 import AppKit
 import ApplicationServices
 import OSLog
+import ServiceManagement
 
-final class FinderCut: NSObject, NSApplicationDelegate {
+final class FinderCut: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private lazy var updater = Updater()
     private let clipboard = NSPasteboard.general
     private enum ShortcutMode: String, CaseIterable {
@@ -23,6 +24,8 @@ final class FinderCut: NSObject, NSApplicationDelegate {
     private var shortcutMode: ShortcutMode = .cmd
     private let finderID = "com.apple.finder"
     private var statusItem: NSStatusItem?
+    private let loginItem = NSMenuItem()
+    private let permissionsItem = NSMenuItem()
     private let status = NSMenuItem(title: "", action: nil, keyEquivalent: "")
     private var tap: CFMachPort?
     private var permissionCheck: Timer?
@@ -53,9 +56,16 @@ final class FinderCut: NSObject, NSApplicationDelegate {
         let shortcuts = NSMenuItem(title: NSLocalizedString("menu.shortcuts", comment: ""), action: nil, keyEquivalent: "")
         shortcuts.submenu = modeMenu
         menu.addItem(shortcuts)
-        let permissions = NSMenuItem(title: NSLocalizedString("menu.accessibility", comment: ""), action: #selector(openSettings), keyEquivalent: "")
-        permissions.target = self
-        menu.addItem(permissions)
+        loginItem.title = NSLocalizedString("login.toggle", comment: "")
+        loginItem.action = #selector(toggleLaunchAtLogin(_:))
+        loginItem.target = self
+        menu.delegate = self
+        menu.addItem(loginItem)
+        permissionsItem.title = NSLocalizedString("menu.accessibility", comment: "")
+        permissionsItem.action = #selector(openSettings)
+        permissionsItem.target = self
+        permissionsItem.isHidden = AXIsProcessTrusted()
+        menu.addItem(permissionsItem)
         let updates = NSMenuItem(title: NSLocalizedString("menu.updates", comment: ""), action: #selector(Updater.check(_:)), keyEquivalent: "")
         updates.target = updater
         menu.addItem(updates)
@@ -73,6 +83,47 @@ final class FinderCut: NSObject, NSApplicationDelegate {
         }
         permissionCheck = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
             self?.connect()
+        }
+    }
+
+    func menuWillOpen(_ menu: NSMenu) {
+        permissionsItem.isHidden = AXIsProcessTrusted()
+        refreshLoginItem()
+    }
+
+    private func refreshLoginItem() {
+        switch SMAppService.mainApp.status {
+        case .enabled: loginItem.state = .on
+        case .requiresApproval: loginItem.state = .mixed
+        default: loginItem.state = .off
+        }
+    }
+
+    @objc private func toggleLaunchAtLogin(_ sender: NSMenuItem) {
+        let service = SMAppService.mainApp
+        if service.status == .requiresApproval {
+            SMAppService.openSystemSettingsLoginItems()
+            return
+        }
+        defer { refreshLoginItem() }
+        do {
+            if service.status == .enabled { try service.unregister() } else { try service.register() }
+            if service.status == .requiresApproval {
+                SMAppService.openSystemSettingsLoginItems()
+            }
+        } catch {
+            if service.status == .requiresApproval {
+                SMAppService.openSystemSettingsLoginItems()
+                return
+            }
+            let alert = NSAlert()
+            alert.messageText = NSLocalizedString("login.failure", comment: "")
+            alert.addButton(withTitle: NSLocalizedString("login.settings", comment: ""))
+            alert.addButton(withTitle: NSLocalizedString("update.cancel", comment: ""))
+            NSApplication.shared.activate(ignoringOtherApps: true)
+            if alert.runModal() == .alertFirstButtonReturn {
+                SMAppService.openSystemSettingsLoginItems()
+            }
         }
     }
 

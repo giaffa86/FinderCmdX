@@ -4,6 +4,31 @@
   },
   "groups": [
     {
+      "name": "Scissors X",
+      "layers": [
+        {
+          "name": "Scissors X",
+          "image-name": "03-scissors-x.svg",
+          "glass": false,
+          "position": {
+            "scale": 1,
+            "translation-in-points": [
+              0,
+              0
+            ]
+          },
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:1.0,1.0,1.0,1.0"
+              }
+            }
+          ]
+        }
+      ],
+      "specular": false
+    },
+    {
       "name": "Folder Back",
       "layers": [
         {
@@ -27,24 +52,6 @@
         {
           "name": "Folder Front",
           "image-name": "02-folder-front.svg",
-          "glass": true,
-          "position": {
-            "scale": 1,
-            "translation-in-points": [
-              0,
-              0
-            ]
-          }
-        }
-      ],
-      "specular": true
-    },
-    {
-      "name": "Scissors X",
-      "layers": [
-        {
-          "name": "Scissors X",
-          "image-name": "03-scissors-x.svg",
           "glass": true,
           "position": {
             "scale": 1,

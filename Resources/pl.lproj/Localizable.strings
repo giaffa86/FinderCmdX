@@ -23,3 +23,8 @@
 "update.confirm" = "Pobrać aktualizację z GitHuba i uruchomić FinderCmdX ponownie, aby ją zainstalować?";
 "update.install" = "Pobierz i zainstaluj";
 "update.cancel" = "Anuluj";
+
+"login.toggle" = "Otwieraj przy logowaniu";
+"login.approval" = "Zezwól na uruchamianie w rzeczach otwieranych przy logowaniu.";
+"login.failure" = "Nie udało się zmienić ustawienia uruchamiania przy logowaniu.";
+"login.settings" = "Otwórz ustawienia logowania";

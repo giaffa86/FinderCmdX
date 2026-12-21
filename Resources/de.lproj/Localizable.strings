@@ -23,3 +23,8 @@
 "update.confirm" = "Das Update von GitHub laden und FinderCmdX zur Installation neu starten?";
 "update.install" = "Laden und installieren";
 "update.cancel" = "Abbrechen";
+
+"login.toggle" = "Bei der Anmeldung öffnen";
+"login.approval" = "Erlaube den Start in den Anmeldeobjekten.";
+"login.failure" = "Der Start bei der Anmeldung konnte nicht geändert werden.";
+"login.settings" = "Anmeldeobjekte öffnen";
